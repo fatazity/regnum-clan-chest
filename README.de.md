@@ -30,7 +30,7 @@ Die Seiten zeigen einen zu diesem Zeitpunkt erfassten Stand; sie sind keine Live
 - Nach Name, Gegenstandsstufe, benötigter Stufe, Qualität, Seltenheit oder Menge sortieren.
 - **Raw data** auf einer Gegenstandskarte aufklappen, um die vollständigen Rohdaten zu sehen.
 
-Die Filteroberfläche ist auf Englisch.
+Die Oberflächentexte können zwischen Englisch und Spanisch umgeschaltet werden; die Gegenstandsdaten bleiben in der Sprache des Spiels, in der sie erfasst wurden.
 
 Beispielfilter (Fallen Angels, 246 Gegenstände):
 
@@ -57,3 +57,4 @@ Die veröffentlichten Daten umfassen nur Gegenstände aus Clan-Truhen. Spieler-,
 - Jeder Clan hat eine vollständig eigenständige HTML-Seite.
 - Die Seiten funktionieren ohne Server, Anmeldung oder Installation und können als Lesezeichen gespeichert oder geteilt werden.
 - Der Clan-Index verlinkt auf jede verfügbare Clan-Seite.
+- Wenn ein Clan in mehreren Spielsprachen veröffentlicht ist, erscheint jede Version als eigene Karte im Clan-Index; ein Abzeichen auf der Karte zeigt die Datensprache.

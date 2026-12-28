@@ -16,6 +16,9 @@ The published pages are self-contained static HTML; no backend is involved.
 - ✅ Live capture succeeded. `data/clan_chest_capture.json` contains the complete Fallen Angels data.
 - ✅ Native and Lua hook logs show a successful install and capture.
 - ✅ The filter UI and static build were verified with headless Chrome, including filter counts and lazy Raw data.
+- ✅ The filter page and clan index have an interface language selector (English / Español). Item data language comes from the capture, not from this selector.
+- ✅ Separate language versions of one clan are separate cards and pages; each card shows an `EN` / `ES` language badge.
+- ✅ The export helper copies the latest capture, derives or accepts a slug, updates the manifest and runs the build.
 - ✅ GitHub Pages is enabled from `main` / `docs`.
 
 ## Repository layout
@@ -28,7 +31,7 @@ regnum-clan-chest/
 ├── README.de.md
 ├── README.es.md
 ├── DEVELOPMENT.md
-├── clans.json                       # clan list (used by static build)
+├── clans.json                       # clan/language versions + site defaults
 ├── build.sh                         # build native/libclanchest.so
 ├── run_with_capture.sh              # launch the game with the preload
 ├── serve_web.sh                     # serve the development filter UI
@@ -39,10 +42,13 @@ regnum-clan-chest/
 │   ├── clan_chest_hook.lua          # hook in the client Lua state
 │   └── extract_item_catalog.py      # extract item text from data5.sdb
 ├── tools/
-│   └── build_site.py                # generate docs/ single HTML + index
+│   ├── build_site.py                # generate docs/ single HTML + index
+│   └── export_clan.py               # export a capture as a clan/language page + build
 ├── web/
-│   ├── index.html                   # dev/filter template (English)
+│   ├── index.html                   # dev/filter template
 │   ├── app.js
+│   ├── index_i18n.js                # clan index interface language switch
+│   ├── locales.js                   # interface strings (en, es)
 │   └── style.css
 ├── data/
 │   ├── clan_chest_capture.json      # latest capture
@@ -125,6 +131,7 @@ Pipeline:
 - A few modifiers are not in the text tables (`2_9`, `14_27`, category 30, etc.). The web labels them as `Normal Protection` and `Armor Set`; category 30 item flags are not shown as stats but remain in Raw data.
 - In the current capture, `meta.language` is an empty table; the static build removes it.
 - The build also drops the unused legacy `category_name` field, which contained text-manager error strings.
+- The item text language is the language selected in the game client at login. The export helper records that version's language and uses it as the default interface language; game item text is not translated by the site.
 
 ## Build the GitHub Pages site
 
@@ -146,42 +153,53 @@ docs/
 ```
 
 - `docs/fallen-angels.html` is about 1.0 MiB because all 246 item records are embedded.
-- CSS, JavaScript and item data are inline; no JSON fetch and no server required.
+- CSS, JavaScript, interface locale data and item data are inline; no JSON fetch and no server required.
 - It works when opened via `file://` and when deployed to GitHub Pages.
 - Raw data for each item is generated when its `<details>` is opened, so the initial DOM stays small.
 
-### Add or update another clan
+### Export another clan or language version
 
-1. Capture once to produce `data/clan_chest_capture.json`.
-2. Copy it to the per-clan file:
+**Recommended flow:**
 
-   ```sh
-   cp data/clan_chest_capture.json data/clans/fallen-angels.json
-   ```
-
-   Other clans can use `data/clans/<slug>.json`.
-
-3. Add an entry to `clans.json`:
-
-   ```json
-   {
-     "slug": "fallen-angels",
-     "name": "Fallen Angels",
-     "source": "data/clans/fallen-angels.json"
-   }
-   ```
-
-   - `slug` becomes the file name, e.g. `docs/fallen-angels.html`.
-   - `name` is the clan name shown on the page.
-   - `source` is relative to `clans.json`.
-
-4. Rebuild:
+1. Start the game with the interface language you want for the data, open the Clan Chest, and let the capture finish. This writes `data/clan_chest_capture.json`. The item names and other game text are whatever the client language is; do not translate them.
+2. From the repository root, run:
 
    ```sh
-   python3 tools/build_site.py
+   python3 tools/export_clan.py --name "Fallen Angels" --lang es
    ```
 
-5. Commit and push `docs/`.
+   The helper:
+   - copies the latest capture to `data/clans/<slug>.json`;
+   - adds or updates a `clans.json` entry with `name`, `lang` and `source`;
+   - runs `tools/build_site.py` unless `--no-build` is used.
+
+   `--slug` is optional. The helper derives one from the clan name; if that name already exists in another language, it uses `<name-slug>-<lang>`, for example `fallen-angels-es`. Pass `--slug fallen-angels-es` if you want to choose the URL explicitly.
+3. Review `docs/<slug>.html` and `docs/index.html`.
+4. Commit and push the data, `clans.json` and `docs/`. GitHub Pages publishes automatically.
+
+You do not manually rename or copy the generated HTML. The build writes `docs/<slug>.html` and updates the clan index from the manifest.
+
+- Each capture overwrites `data/clan_chest_capture.json`. Run the export helper after every capture before starting the next game-language capture; the helper saves the version under `data/clans/<slug>.json`.
+- Re-exporting the same clan in the same language updates the same entry and slug.
+- A second language of the same clan becomes a separate card and page. For example, English uses `fallen-angels` and Spanish can use `fallen-angels-es`; each card has a language badge (`EN` / `ES`).
+- If `--slug` is omitted, the first version of a name uses the name-derived slug and later language versions get the `-<lang>` suffix. Pass `--slug` when you want to choose the URL explicitly.
+- `--lang` must be an interface language supported by `web/locales.js` (`en` and `es` currently). It sets the page's default interface language; visitors can switch interface labels without changing the data.
+- `default_lang` in `clans.json` sets the clan index's default interface language.
+- The clan index title follows the active interface locale's `site_title` in `web/locales.js`; `site_title` in `clans.json` is the fallback when a locale does not define one.
+- To add another interface language, add a locale object in `web/locales.js`. The low-level build also accepts a data `lang` without a matching UI locale, but prints a warning and falls back to the site default for interface text.
+
+Manual alternative: copy `data/clan_chest_capture.json` to `data/clans/<slug>.json`, then add or update an entry like this in `clans.json`:
+
+```json
+{
+  "slug": "fallen-angels-es",
+  "name": "Fallen Angels",
+  "lang": "es",
+  "source": "data/clans/fallen-angels-es.json"
+}
+```
+
+Then run `python3 tools/build_site.py`. The result is the same; the helper just names and registers the files for you.
 
 The build script verifies that an `items` array exists and refuses `meta.sample = true`, so mock data cannot be published as a clan.
 
@@ -206,8 +224,11 @@ Public note: publishing to public GitHub Pages makes the clan chest data public.
 ## Filter web source
 
 - `web/index.html`, `web/app.js`, `web/style.css`: shared development source; also the template for the static build.
+- `web/locales.js`: interface strings for English and Español. Add a locale object here to support another interface language.
+- `web/index_i18n.js`: interface language switching for the generated clan index.
 - `tools/build_site.py`: combines `web/` and per-clan JSON into a single HTML and generates `docs/index.html`.
-- `clans.json`: clan list.
+- `tools/export_clan.py`: copies a capture, records `name` / `lang` / `slug` in the manifest, and runs the build.
+- `clans.json`: clan/language versions, `default_lang`, and source paths.
 - `docs/`: build output for GitHub Pages.
 - `data/clans/fallen-angels.json`: raw Fallen Angels capture (source for the static build).
 - `data/clan_chest_capture.json`: latest raw capture.
@@ -219,8 +240,12 @@ Public note: publishing to public GitHub Pages makes the clan chest data public.
 - `luajit tests/test_hook.lua` (with `CLAN_CHEST_OUT_DIR` set): mock `ClanChest.update` / `ClanChestItems`; checks JSON, quality/material/rarity, modifier names and the marker.
 - `tests/fake_game`: synthetic `EntityManager` / Lua API symbols and fake entity fields; checks preload symbol resolution, lua_State selection, hook loading and marker stop.
 - Live game: Fallen Angels 246 items captured; native and Lua logs OK.
-- `node --check web/app.js` and `python3 -m py_compile tools/build_site.py`.
+- `node --check` on `web/app.js`, `web/locales.js` and `web/index_i18n.js`; `python3 -m py_compile` on the tools.
 - Headless Chrome opened `docs/fallen-angels.html` via `file://`: title, Source, UTC capture time, 246 items, filter counts and lazy Raw data all work.
+- Headless Chrome switched the filter page from English to Español: interface labels, page title, H1, data-meta labels and generated card labels changed, while the item data language stayed as captured. The Legendary filter still returned 11 items after the switch.
+- Headless Chrome switched the clan index language and verified its page title, brand heading, subtitle, card metadata, footer and labels.
+- A two-entry test manifest (`en` and `es` entries for the same clan) produced two cards with `EN` / `ES` badges; the Spanish entry's page defaulted to Español and kept its own language setting while allowing the interface toggle.
+- The export helper was tested on a temporary repository copy: a new Spanish card derived `fallen-angels-es`, re-exporting updated it without duplicating, new clans derived `clan-dorado` / `clan-dorado-en`, and unsupported languages and conflicting explicit slugs were rejected.
 - Headless Chrome opened `web/` via HTTP and confirmed the dev fetch flow still works.
 
 Test commands:
@@ -318,3 +343,5 @@ data/clan_chest_hook_lua.log
 ## README translations
 
 `README.md` is the English source of truth and is written for end users. The Traditional Chinese, French, German and Spanish README files mirror its user-facing content; keep them in sync when the published-page description changes. These development notes are English-only.
+
+The README languages and the filter interface languages are separate. Interface languages live in `web/locales.js`; README translations live in `README.<locale>.md`.

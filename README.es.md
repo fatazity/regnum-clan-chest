@@ -30,7 +30,7 @@ Las páginas muestran una instantánea tomada en ese momento; no son una vista e
 - Ordenar por nombre, nivel de objeto, nivel requerido, calidad, rareza o cantidad.
 - Desplegar **Raw data** en una tarjeta de objeto para ver todos los datos subyacentes.
 
-La interfaz de filtros está en inglés.
+Las etiquetas de la interfaz se pueden cambiar entre inglés y español; los datos de los objetos permanecen en el idioma del juego en el que se capturaron.
 
 Ejemplos de filtros (Fallen Angels, 246 objetos):
 
@@ -57,3 +57,4 @@ Los datos publicados cubren solo objetos de cofres de clan. No se incluyen campo
 - Cada clan tiene una página HTML totalmente autocontenida.
 - Las páginas funcionan sin servidor, inicio de sesión ni instalación, y se pueden marcar como favoritas o compartir.
 - El índice de clanes enlaza a cada página de clan disponible.
+- Si un clan se publica en más de un idioma del juego, cada versión aparece como una tarjeta separada en el índice de clanes; la insignia de la tarjeta indica el idioma de los datos.

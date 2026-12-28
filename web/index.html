@@ -9,24 +9,31 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <a id="index-link" class="back-link" href="./index.html" hidden>← All clans</a>
+      <a id="index-link" class="back-link" href="./index.html" hidden data-i18n="back_to_index">← All clans</a>
       <h1 id="app-title">Clan Chest Filter</h1>
-      <div class="brand-sub">Champions of Regnum · clan chest item filter</div>
+      <div class="brand-meta">
+        <span class="brand-sub" data-i18n="brand_sub">Champions of Regnum · clan chest item filter</span>
+        <span id="data-lang-badge" class="lang-badge" hidden data-i18n-title="data_language_title" title="Data language"></span>
+      </div>
     </div>
     <div class="status-area">
       <div id="data-source" class="data-source" data-kind="none">No data loaded</div>
       <div id="data-meta" class="data-meta"></div>
     </div>
+    <div class="lang-box">
+      <label for="ui-language" data-i18n="ui_language">Interface</label>
+      <select id="ui-language" data-i18n-title="ui_language_title" title="Interface language"></select>
+    </div>
     <div class="top-actions dev-only">
       <label class="btn primary">
-        Load JSON
+        <span data-i18n="dev_load_json">Load JSON</span>
         <input id="file-input" type="file" accept=".json,application/json">
       </label>
-      <button id="reload-btn" class="btn" type="button">Reload capture</button>
-      <button id="sample-btn" class="btn ghost" type="button">Sample data</button>
+      <button id="reload-btn" class="btn" type="button" data-i18n="dev_reload_capture">Reload capture</button>
+      <button id="sample-btn" class="btn ghost" type="button" data-i18n="dev_sample_data">Sample data</button>
       <label class="check">
         <input id="auto-reload" type="checkbox">
-        Auto reload (5s)
+        <span data-i18n="dev_auto_reload">Auto reload (5s)</span>
       </label>
     </div>
   </header>
@@ -34,77 +41,77 @@
   <div id="banner" class="banner" hidden></div>
 
   <main class="layout">
-    <aside class="filters" aria-label="Filters">
+    <aside class="filters" aria-label="Filters" data-i18n-aria-label="filters_aria">
       <div class="filter-head">
-        <h2>Filters</h2>
-        <button id="clear-filters" class="link-btn" type="button">Clear all</button>
+        <h2 data-i18n="filters_heading">Filters</h2>
+        <button id="clear-filters" class="link-btn" type="button" data-i18n="clear_all">Clear all</button>
       </div>
 
       <div class="filter-group">
-        <label for="search">Search</label>
-        <input id="search" type="search" placeholder="Name, stat, class, item ID…" autocomplete="off">
-        <p class="hint">Multiple keywords are separated by spaces; all must match.</p>
+        <label for="search" data-i18n="search">Search</label>
+        <input id="search" type="search" placeholder="Name, stat, class, item ID…" autocomplete="off" data-i18n-placeholder="search_placeholder">
+        <p class="hint" data-i18n="search_hint">Multiple keywords are separated by spaces; all must match.</p>
       </div>
 
       <div class="filter-group">
-        <label for="category-filter">Category</label>
+        <label for="category-filter" data-i18n="category">Category</label>
         <select id="category-filter"></select>
       </div>
 
       <div class="filter-row">
         <div class="filter-group">
-          <label for="quality-filter">Quality</label>
+          <label for="quality-filter" data-i18n="quality">Quality</label>
           <select id="quality-filter"></select>
         </div>
         <div class="filter-group">
-          <label for="rarity-filter">Rarity</label>
+          <label for="rarity-filter" data-i18n="rarity">Rarity</label>
           <select id="rarity-filter"></select>
         </div>
       </div>
 
       <div class="filter-group">
-        <label for="material-filter">Material</label>
+        <label for="material-filter" data-i18n="material">Material</label>
         <select id="material-filter"></select>
       </div>
 
       <div class="filter-row">
         <div class="filter-group">
-          <label for="level-min">Item level Min</label>
-          <input id="level-min" type="number" min="0" inputmode="numeric" placeholder="Any">
+          <label for="level-min" data-i18n="item_level_min">Item level Min</label>
+          <input id="level-min" type="number" min="0" inputmode="numeric" placeholder="Any" data-i18n-placeholder="any">
         </div>
         <div class="filter-group">
-          <label for="level-max">Item level Max</label>
-          <input id="level-max" type="number" min="0" inputmode="numeric" placeholder="Any">
+          <label for="level-max" data-i18n="item_level_max">Item level Max</label>
+          <input id="level-max" type="number" min="0" inputmode="numeric" placeholder="Any" data-i18n-placeholder="any">
         </div>
       </div>
 
       <fieldset>
-        <legend>Usability</legend>
+        <legend data-i18n="usability">Usability</legend>
         <div class="filter-row">
           <div class="filter-group">
-            <label for="class-filter">Usable by class</label>
+            <label for="class-filter" data-i18n="usable_by_class">Usable by class</label>
             <select id="class-filter"></select>
           </div>
           <div class="filter-group">
-            <label for="subclass-filter">Subclass</label>
+            <label for="subclass-filter" data-i18n="subclass">Subclass</label>
             <select id="subclass-filter"></select>
           </div>
         </div>
         <div class="filter-group">
-          <label for="my-level">My level (optional)</label>
-          <input id="my-level" type="number" min="1" inputmode="numeric" placeholder="e.g. 60">
+          <label for="my-level" data-i18n="my_level">My level (optional)</label>
+          <input id="my-level" type="number" min="1" inputmode="numeric" placeholder="e.g. 60" data-i18n-placeholder="my_level_placeholder">
         </div>
-        <p class="hint">Selecting a class or subclass keeps items with no restriction or a matching requirement. Entering your level hides items whose required level is higher.</p>
+        <p class="hint" data-i18n="usability_hint">Selecting a class or subclass keeps items with no restriction or a matching requirement. Entering your level hides items whose required level is higher.</p>
       </fieldset>
 
       <div class="filter-group">
-        <label for="stat-filter">Stat</label>
+        <label for="stat-filter" data-i18n="stat">Stat</label>
         <select id="stat-filter"></select>
       </div>
       <div class="filter-group">
-        <label for="stat-min">Minimum stat value (optional)</label>
-        <input id="stat-min" type="number" step="any" inputmode="decimal" placeholder="Any">
-        <p class="hint">Selecting a stat shows only items that have it; enter a minimum to narrow the list further.</p>
+        <label for="stat-min" data-i18n="stat_min">Minimum stat value (optional)</label>
+        <input id="stat-min" type="number" step="any" inputmode="decimal" placeholder="Any" data-i18n-placeholder="any">
+        <p class="hint" data-i18n="stat_hint">Selecting a stat shows only items that have it; enter a minimum to narrow the list further.</p>
       </div>
     </aside>
 
@@ -112,17 +119,17 @@
       <div class="results-head">
         <div id="result-count" class="result-count">No data loaded</div>
         <div class="sort-box">
-          <label for="sort-select">Sort</label>
+          <label for="sort-select" data-i18n="sort">Sort</label>
           <select id="sort-select">
-            <option value="name-asc">Name A → Z</option>
-            <option value="level-desc">Item level high → low</option>
-            <option value="level-asc">Item level low → high</option>
-            <option value="req-asc">Required level low → high</option>
-            <option value="quality-desc">Quality high → low</option>
-            <option value="quality-asc">Quality low → high</option>
-            <option value="rarity-desc">Rarity high → low</option>
-            <option value="rarity-asc">Rarity low → high</option>
-            <option value="count-desc">Count high → low</option>
+            <option value="name-asc" data-i18n="sort_name_asc">Name A → Z</option>
+            <option value="level-desc" data-i18n="sort_level_desc">Item level high → low</option>
+            <option value="level-asc" data-i18n="sort_level_asc">Item level low → high</option>
+            <option value="req-asc" data-i18n="sort_req_asc">Required level low → high</option>
+            <option value="quality-desc" data-i18n="sort_quality_desc">Quality high → low</option>
+            <option value="quality-asc" data-i18n="sort_quality_asc">Quality low → high</option>
+            <option value="rarity-desc" data-i18n="sort_rarity_desc">Rarity high → low</option>
+            <option value="rarity-asc" data-i18n="sort_rarity_asc">Rarity low → high</option>
+            <option value="count-desc" data-i18n="sort_count_desc">Count high → low</option>
           </select>
         </div>
       </div>
@@ -132,7 +139,7 @@
       <div id="empty" class="empty" hidden>
         <div class="empty-title">No matching items</div>
         <div class="empty-sub">Try loosening the filters, or clear them all.</div>
-        <button id="empty-clear" class="btn" type="button">Clear filters</button>
+        <button id="empty-clear" class="btn" type="button" data-i18n="clear_filters">Clear filters</button>
       </div>
     </section>
   </main>
@@ -141,6 +148,7 @@
     Data is stored locally. Capture overwrites <code>data/clan_chest_capture.json</code>; sample data is for UI testing.
   </footer>
 
+  <script src="locales.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

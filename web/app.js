@@ -7,6 +7,10 @@
 const DEFAULT_CAPTURE_URL = '../data/clan_chest_capture.json';
 const SAMPLE_URL = '../data/sample_capture.json';
 const AUTO_RELOAD_MS = 5000;
+const UI_LANG_STORAGE_KEY = 'clan-chest-ui-lang';
+
+const LOCALES = window.CLAN_CHEST_LOCALES || {};
+let currentLang = 'en';
 
 const QUALITY_NAMES = {
   13: 'Defective',
@@ -99,19 +103,19 @@ const SUBCLASS_TO_CLASS = {
   Warlock: 'Mage',
 };
 
-const SPEED_NAMES = {
-  1: 'Ultra fast',
-  2: 'Very fast',
-  3: 'Fast',
-  4: 'Medium',
-  5: 'Slow',
-  6: 'Very slow',
-  7: 'Ultra slow',
+const SPEED_KEYS = {
+  1: 'speed_1',
+  2: 'speed_2',
+  3: 'speed_3',
+  4: 'speed_4',
+  5: 'speed_5',
+  6: 'speed_6',
+  7: 'speed_7',
 };
 
 const MODIFIER_LABEL_OVERRIDES = {
-  '2_9': 'Normal Protection',
-  '14_27': 'Armor Set',
+  '2_9': 'normal_protection',
+  '14_27': 'armor_set',
 };
 
 const HIDDEN_STAT_CATEGORIES = new Set([30, 31]);
@@ -125,6 +129,8 @@ const el = (id) => document.getElementById(id);
 const ui = {
   appTitle: el('app-title'),
   indexLink: el('index-link'),
+  language: el('ui-language'),
+  dataLangBadge: el('data-lang-badge'),
   footerNote: el('footer-note'),
   search: el('search'),
   category: el('category-filter'),
@@ -160,6 +166,7 @@ const ui = {
 /* ------------------------------------------------------------------ */
 
 const state = {
+  rawItems: [],
   items: [],
   meta: {},
   sourceLabel: '',
@@ -231,6 +238,140 @@ function formatDate(value) {
     + `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
 }
 
+function localeStrings(lang) {
+  const locale = LOCALES[lang];
+  return locale && locale.strings ? locale.strings : {};
+}
+
+function t(key, vars) {
+  const current = localeStrings(currentLang);
+  const fallback = localeStrings('en');
+  let text = current[key];
+  if (text === undefined) text = fallback[key];
+  if (text === undefined) return key;
+  if (vars) {
+    text = text.replace(/\{(\w+)\}/g, (match, name) => (
+      Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : match
+    ));
+  }
+  return text;
+}
+
+function defaultUiLanguage() {
+  const preferred = window.CLAN_CHEST_DEFAULT_UI_LANG || window.CLAN_CHEST_LANG || 'en';
+  if (LOCALES[preferred]) return preferred;
+  if (LOCALES.en) return 'en';
+  return Object.keys(LOCALES)[0] || 'en';
+}
+
+function urlLanguage() {
+  return new URLSearchParams(window.location.search).get('lang') || '';
+}
+
+function savedUiLanguage() {
+  try {
+    return localStorage.getItem(UI_LANG_STORAGE_KEY) || '';
+  } catch (err) {
+    return '';
+  }
+}
+
+function chooseInitialLanguage() {
+  const candidates = [urlLanguage(), savedUiLanguage(), defaultUiLanguage()];
+  for (const code of candidates) {
+    if (code && LOCALES[code]) return code;
+  }
+  return defaultUiLanguage();
+}
+
+function fillLanguageSelect() {
+  if (!ui.language) return;
+  ui.language.replaceChildren();
+  for (const code of Object.keys(LOCALES)) {
+    const option = document.createElement('option');
+    option.value = code;
+    option.textContent = LOCALES[code].name || code;
+    ui.language.appendChild(option);
+  }
+  ui.language.value = currentLang;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = currentLang;
+  if (ui.language) ui.language.value = currentLang;
+
+  document.querySelectorAll('[data-i18n]').forEach((node) => {
+    node.textContent = t(node.dataset.i18n, node.dataset);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+    node.placeholder = t(node.dataset.i18nPlaceholder);
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach((node) => {
+    node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel));
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach((node) => {
+    node.title = t(node.dataset.i18nTitle);
+  });
+
+  const clan = window.CLAN_CHEST_CLAN || '';
+  document.title = clan ? t('page_title_clan', { clan }) : t('page_title_default');
+  if (ui.appTitle) {
+    ui.appTitle.textContent = clan ? t('app_title_clan', { clan }) : t('app_title_default');
+  }
+
+  if (ui.footerNote) {
+    if (window.CLAN_CHEST_STATIC) {
+      ui.footerNote.textContent = clan
+        ? t('static_footer_clan', { clan })
+        : t('static_footer_default');
+    } else {
+      ui.footerNote.textContent = t('dev_footer');
+    }
+  }
+
+  if (ui.dataLangBadge) {
+    const dataLang = window.CLAN_CHEST_LANG || '';
+    if (window.CLAN_CHEST_STATIC && dataLang) {
+      ui.dataLangBadge.textContent = t('data_language_value', { lang: dataLang.toUpperCase() });
+      ui.dataLangBadge.title = t('data_language_title');
+      ui.dataLangBadge.hidden = false;
+    } else {
+      ui.dataLangBadge.textContent = '';
+      ui.dataLangBadge.hidden = true;
+    }
+  }
+}
+
+function setLanguage(lang) {
+  if (!LOCALES[lang]) return;
+  currentLang = lang;
+  try {
+    localStorage.setItem(UI_LANG_STORAGE_KEY, lang);
+  } catch (err) {
+    // Local storage may be unavailable (private mode, file://); the switch still works.
+  }
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    window.history.replaceState(null, '', url);
+  } catch (err) {
+    // Some file:// contexts do not allow history updates.
+  }
+  applyLanguage();
+  if (state.rawItems.length) {
+    normalizeItems();
+    rebuildFilterOptions();
+  }
+  updateStatus();
+  render();
+}
+
+function initUiLanguage() {
+  currentLang = chooseInitialLanguage();
+  fillLanguageSelect();
+  applyLanguage();
+}
+
 function setBanner(kind, text) {
   if (!text) {
     ui.banner.hidden = true;
@@ -269,15 +410,15 @@ function collectValues(value, out, seen) {
 /* ------------------------------------------------------------------ */
 
 function modifierLabel(m) {
-  if (!m || typeof m !== 'object') return 'Unknown attribute';
+  if (!m || typeof m !== 'object') return t('unknown_attribute');
   if (m.name) return String(m.name);
   if (m.label) return String(m.label);
   if (m.category !== undefined || m.type !== undefined) {
     const key = `${m.category ?? '?'}_${m.type ?? '?'}`;
-    if (MODIFIER_LABEL_OVERRIDES[key]) return MODIFIER_LABEL_OVERRIDES[key];
-    return `Attribute ${key}`;
+    if (MODIFIER_LABEL_OVERRIDES[key]) return t(MODIFIER_LABEL_OVERRIDES[key]);
+    return t('attribute_label', { key });
   }
-  return 'Unknown attribute';
+  return t('unknown_attribute');
 }
 
 function modifierNumbers(m) {
@@ -341,28 +482,28 @@ function resolveItem(raw, index) {
 
   let classNames = uniqueStrings(toArray(item.required_class_names).map((name) => cleanText(name)));
   if (!classNames.length) {
-    classNames = uniqueStrings(item.required_classes.map((id) => CLASS_NAMES[id] || `Class ${id}`));
+    classNames = uniqueStrings(item.required_classes.map((id) => CLASS_NAMES[id] || t('class_fallback', { id })));
   }
   item.required_class_names = classNames;
 
   item.quality = numOrNull(item.quality);
   let qualityName = cleanText(item.quality_name);
   if (!qualityName && item.quality !== null && item.quality >= 0) {
-    qualityName = QUALITY_NAMES[item.quality] || `Quality ${item.quality}`;
+    qualityName = QUALITY_NAMES[item.quality] || t('quality_fallback', { id: item.quality });
   }
   item.quality_name = qualityName;
 
   item.material = numOrNull(item.material);
   let materialName = cleanText(item.material_name);
   if (!materialName && item.material !== null && item.material >= 0) {
-    materialName = `Material ${item.material}`;
+    materialName = t('material_fallback', { id: item.material });
   }
   item.material_name = materialName;
 
   item.subcategory = numOrNull(item.subcategory);
   let subcategoryName = cleanText(item.subcategory_name);
   if (!subcategoryName && item.subcategory !== null && item.subcategory >= 0) {
-    subcategoryName = `Subcategory ${item.subcategory}`;
+    subcategoryName = t('subcategory_fallback', { id: item.subcategory });
   }
   item.subcategory_name = subcategoryName;
 
@@ -372,14 +513,14 @@ function resolveItem(raw, index) {
     item.required_subclass_name = String(rawSubclass);
   } else if (item.required_subclass && item.required_subclass > 0) {
     item.required_subclass_name = SUBCLASS_NAMES[item.required_subclass]
-      || `Subclass ${item.required_subclass}`;
+      || t('subclass_fallback', { id: item.required_subclass });
   } else {
     item.required_subclass_name = '';
   }
 
   item.name = cleanText(item.name)
     || cleanText(item.display_name)
-    || `Item ${item.template_id ?? '?'}`;
+    || t('item_fallback', { id: item.template_id ?? '?' });
   item.real_level = numOrNull(item.real_level)
     ?? numOrNull(item.item_real_level)
     ?? numOrNull(item.required_level)
@@ -392,7 +533,9 @@ function resolveItem(raw, index) {
   item.speed_name = '';
   const speed = numOrNull(item.speed);
   if (speed !== null && speed !== 0) {
-    item.speed_name = SPEED_NAMES[speed] || `Speed ${item.speed}`;
+    item.speed_name = SPEED_KEYS[speed]
+      ? t(SPEED_KEYS[speed])
+      : t('speed_fallback', { speed: item.speed });
   }
 
   item.stats = item.modifiers
@@ -425,6 +568,12 @@ function itemRequiredClasses(item) {
     if (implied) return [implied];
   }
   return [];
+}
+
+function normalizeItems() {
+  state.items = (state.rawItems || [])
+    .map((raw, index) => resolveItem(raw, index))
+    .filter(Boolean);
 }
 
 /* ------------------------------------------------------------------ */
@@ -495,13 +644,13 @@ function rebuildFilterOptions() {
 
   const statValues = uniqueStrings(items.flatMap((i) => i.stats.map((s) => s.label))).sort((a, b) => a.localeCompare(b));
 
-  fillSelect(ui.category, categories, 'Any', prev.category);
-  fillSelect(ui.quality, qualities, 'Any', prev.quality);
-  fillSelect(ui.rarity, rarities, 'Any', prev.rarity);
-  fillSelect(ui.material, materials, 'Any', prev.material);
-  fillSelect(ui.className, classValues, 'Any', prev.className);
-  fillSelect(ui.subclassName, subclassValues, 'Any', prev.subclassName);
-  fillSelect(ui.stat, statValues, 'Any', prev.stat);
+  fillSelect(ui.category, categories, t('any'), prev.category);
+  fillSelect(ui.quality, qualities, t('any'), prev.quality);
+  fillSelect(ui.rarity, rarities, t('any'), prev.rarity);
+  fillSelect(ui.material, materials, t('any'), prev.material);
+  fillSelect(ui.className, classValues, t('any'), prev.className);
+  fillSelect(ui.subclassName, subclassValues, t('any'), prev.subclassName);
+  fillSelect(ui.stat, statValues, t('any'), prev.stat);
 }
 
 /* ------------------------------------------------------------------ */
@@ -631,30 +780,30 @@ function requirementText(item) {
   if (requiredClasses.length) {
     parts.push(requiredClasses.join(' / '));
   } else if (item.required_level > 0) {
-    parts.push('Any class');
+    parts.push(t('any_class'));
   }
-  if (item.required_level > 0) parts.push(`Lv ${item.required_level}`);
+  if (item.required_level > 0) parts.push(t('level_short', { level: item.required_level }));
   if (item.required_subclass_name) parts.push(item.required_subclass_name);
-  if (item.requires_warmaster) parts.push('Warmaster');
+  if (item.requires_warmaster) parts.push(t('warmaster'));
   if (!parts.length) return '';
-  return `Requires: ${parts.join(' / ')}`;
+  return t('requires_prefix', { parts: parts.join(' / ') });
 }
 
 function propertyRows(item) {
   const rows = [];
-  if (item.weight !== undefined && item.weight !== null) rows.push(['Weight', formatWeight(item.weight)]);
-  if (item.range !== undefined && item.range !== null && Number(item.range) !== 0) rows.push(['Range', item.range]);
+  if (item.weight !== undefined && item.weight !== null) rows.push([t('weight'), formatWeight(item.weight)]);
+  if (item.range !== undefined && item.range !== null && Number(item.range) !== 0) rows.push([t('range'), item.range]);
   if (item.durability_max !== undefined && item.durability_max !== null) {
-    rows.push(['Durability', `${item.durability_curr ?? '?'} / ${item.durability_max}`]);
+    rows.push([t('durability'), `${item.durability_curr ?? '?'} / ${item.durability_max}`]);
   }
   if (item.uses_max !== undefined && item.uses_max !== null) {
     const usesMax = numOrNull(item.uses_max);
-    if (usesMax && usesMax > 0) rows.push(['Uses', `${item.uses_curr ?? '?'} / ${item.uses_max}`]);
+    if (usesMax && usesMax > 0) rows.push([t('uses'), `${item.uses_curr ?? '?'} / ${item.uses_max}`]);
   }
-  if (item.speed_name) rows.push(['Attack speed', item.speed_name]);
-  if (item.stackable !== undefined) rows.push(['Stackable', item.stackable ? 'Yes' : 'No']);
+  if (item.speed_name) rows.push([t('attack_speed'), item.speed_name]);
+  if (item.stackable !== undefined) rows.push([t('stackable'), item.stackable ? t('yes') : t('no')]);
   if (item.equipable_flag !== undefined && item.equipable_flag !== null) {
-    rows.push(['Equipable', item.equipable_flag ? 'Yes' : 'No']);
+    rows.push([t('equipable'), item.equipable_flag ? t('yes') : t('no')]);
   }
   return rows;
 }
@@ -683,7 +832,7 @@ function renderCard(item) {
     ? `<span class="badge count">× ${escapeHtml(item.count)}</span>`
     : '';
   const levelBadge = item.real_level > 0
-    ? `<span class="badge">Lv ${escapeHtml(item.real_level)}</span>`
+    ? `<span class="badge">${escapeHtml(t('level_short', { level: item.real_level }))}</span>`
     : '';
   const reqBadge = req
     ? `<span class="badge req">${escapeHtml(req)}</span>`
@@ -699,7 +848,7 @@ function renderCard(item) {
     ? `<div class="stats">${visibleStats.map(statChip).join('')}</div>`
     : '';
   const moreStatsHtml = hiddenStats.length
-    ? `<details class="more-stats"><summary>Show all ${stats.length} stats</summary>`
+    ? `<details class="more-stats"><summary>${escapeHtml(t('show_all_stats', { count: stats.length }))}</summary>`
       + `<div class="stats">${hiddenStats.map(statChip).join('')}</div></details>`
     : '';
 
@@ -723,7 +872,7 @@ function renderCard(item) {
     ${moreStatsHtml}
     ${descriptionHtml}
     <details class="raw" data-index="${item._index}">
-      <summary>Raw data</summary>
+      <summary>${escapeHtml(t('raw_data'))}</summary>
       <pre></pre>
     </details>
   </article>`;
@@ -736,10 +885,10 @@ function render() {
     ui.results.replaceChildren();
     ui.results.hidden = true;
     ui.empty.hidden = false;
-    ui.emptyTitle.textContent = 'No data loaded';
-    ui.emptySub.textContent = 'Run the capture tool to generate clan_chest_capture.json, or load a JSON file.';
+    ui.emptyTitle.textContent = t('no_data_loaded');
+    ui.emptySub.textContent = t('no_data_help');
     ui.emptyClear.hidden = true;
-    ui.resultCount.textContent = 'No data loaded';
+    ui.resultCount.textContent = t('no_data_loaded');
     return;
   }
 
@@ -747,14 +896,14 @@ function render() {
   const filtered = applyFilters(state.items, filters);
   const sorted = applySort(filtered, ui.sort.value);
 
-  ui.resultCount.textContent = `Showing ${filtered.length} / ${total} items`;
+  ui.resultCount.textContent = t('showing_items', { shown: filtered.length, total });
 
   if (!filtered.length) {
     ui.results.replaceChildren();
     ui.results.hidden = true;
     ui.empty.hidden = false;
-    ui.emptyTitle.textContent = 'No matching items';
-    ui.emptySub.textContent = 'Try loosening the filters, or clear them all.';
+    ui.emptyTitle.textContent = t('empty_no_matching');
+    ui.emptySub.textContent = t('empty_no_matching_hint');
     ui.emptyClear.hidden = false;
     return;
   }
@@ -766,20 +915,24 @@ function render() {
 
 function updateStatus() {
   if (!state.items.length) {
-    ui.dataSource.textContent = 'No data loaded';
+    ui.dataSource.textContent = t('no_data_loaded');
     ui.dataSource.dataset.kind = 'none';
     ui.dataMeta.textContent = '';
   } else {
-    ui.dataSource.textContent = `Source: ${state.sourceLabel || 'Unknown'}`;
+    ui.dataSource.textContent = t('source_prefix', {
+      source: state.sourceLabel || t('unknown'),
+    });
     ui.dataSource.dataset.kind = state.sourceType;
     const parts = [];
-    if (state.meta.captured_at) parts.push(`Captured: ${formatDate(state.meta.captured_at)}`);
-    parts.push(`Chest items: ${state.items.length}`);
+    if (state.meta.captured_at) {
+      parts.push(t('captured_prefix', { date: formatDate(state.meta.captured_at) }));
+    }
+    parts.push(t('chest_items_prefix', { count: state.items.length }));
     if (state.meta.max_capacity !== undefined && state.meta.max_capacity !== null) {
-      parts.push(`Max capacity: ${state.meta.max_capacity}`);
+      parts.push(t('max_capacity_prefix', { count: state.meta.max_capacity }));
     }
     if (state.meta.canadmin !== undefined) {
-      parts.push(`Can manage: ${state.meta.canadmin ? 'yes' : 'no'}`);
+      parts.push(t('can_manage_prefix', { value: state.meta.canadmin ? t('yes') : t('no') }));
     }
     ui.dataMeta.textContent = parts.join(' · ');
   }
@@ -806,7 +959,8 @@ function setData(data, text, label, sourceType, forceSample) {
   if (!data || !Array.isArray(data.items)) {
     throw new Error('JSON is missing an items array');
   }
-  state.items = data.items.map((raw, index) => resolveItem(raw, index)).filter(Boolean);
+  state.rawItems = data.items;
+  normalizeItems();
   state.meta = data.meta && typeof data.meta === 'object' ? data.meta : {};
   state.sourceLabel = label;
   state.sourceType = sourceType;
@@ -816,7 +970,7 @@ function setData(data, text, label, sourceType, forceSample) {
   rebuildFilterOptions();
   updateStatus();
   if (state.sample) {
-    setBanner('warning', 'Showing sample data (mock). Run run_with_capture.sh, open the Clan Chest, then click Reload capture.');
+    setBanner('warning', t('sample_banner'));
   } else {
     setBanner(null, '');
   }
@@ -831,7 +985,7 @@ async function loadCapture(silent) {
     setData(data, text, 'clan_chest_capture.json', 'capture', false);
   } catch (err) {
     if (!silent) {
-      setBanner('error', `Capture file not found (${DEFAULT_CAPTURE_URL}). Run ./run_with_capture.sh and open the Clan Chest in game.`);
+      setBanner('error', t('capture_not_found', { url: DEFAULT_CAPTURE_URL }));
     }
   }
 }
@@ -839,24 +993,15 @@ async function loadCapture(silent) {
 async function loadSample() {
   try {
     const { data, text } = await fetchJson(SAMPLE_URL);
-    setData(data, text, 'sample_capture.json (sample)', 'sample', true);
+    setData(data, text, t('source_sample'), 'sample', true);
   } catch (err) {
-    setBanner('error', `Could not load sample data: ${err.message}`);
+    setBanner('error', t('sample_load_error', { error: err.message }));
   }
 }
 
 function applyStaticClan() {
   const clan = window.CLAN_CHEST_CLAN || '';
   document.body.classList.add('static');
-  document.title = clan ? `${clan} · Clan Chest Filter` : 'Clan Chest Filter';
-  if (ui.appTitle) {
-    ui.appTitle.textContent = clan ? `${clan} Clan Chest` : 'Clan Chest Filter';
-  }
-  if (ui.footerNote) {
-    ui.footerNote.textContent = clan
-      ? `Static snapshot of the ${clan} clan chest. Data is embedded in this page; no server is required.`
-      : 'Static snapshot of the clan chest. Data is embedded in this page; no server is required.';
-  }
   if (window.CLAN_CHEST_INDEX_URL && ui.indexLink) {
     ui.indexLink.href = window.CLAN_CHEST_INDEX_URL;
     ui.indexLink.hidden = false;
@@ -870,21 +1015,21 @@ async function loadInitial() {
     if (!window.CLAN_CHEST_DATA) {
       updateStatus();
       render();
-      setBanner('error', 'No embedded clan chest data was found in this page.');
+      setBanner('error', t('no_embedded_data'));
       return;
     }
     try {
       setData(
         window.CLAN_CHEST_DATA,
         JSON.stringify(window.CLAN_CHEST_DATA),
-        clan || 'Clan Chest',
+        clan || t('unknown'),
         'embedded',
         false
       );
     } catch (err) {
       updateStatus();
       render();
-      setBanner('error', `Unable to load embedded clan chest data: ${err.message}`);
+      setBanner('error', t('embedded_load_error', { error: err.message }));
     }
     return;
   }
@@ -899,11 +1044,11 @@ async function loadInitial() {
 
   try {
     const { data, text } = await fetchJson(SAMPLE_URL);
-    setData(data, text, 'sample_capture.json (sample)', 'sample', true);
+    setData(data, text, t('source_sample'), 'sample', true);
   } catch (err) {
     updateStatus();
     render();
-    setBanner('error', 'Could not find the capture file or sample data. Run ./serve_web.sh and open http://127.0.0.1:8765/web/, or use Load JSON.');
+    setBanner('error', t('initial_load_error'));
   }
 }
 
@@ -912,11 +1057,11 @@ async function loadFile(file) {
   try {
     const text = await file.text();
     const data = JSON.parse(text);
-    setData(data, text, `${file.name} (loaded manually)`, 'manual', false);
+    setData(data, text, t('source_manual', { name: file.name }), 'manual', false);
     ui.autoReload.checked = false;
     updateAutoReload();
   } catch (err) {
-    setBanner('error', `Could not load ${file.name}: ${err.message}`);
+    setBanner('error', t('manual_load_error', { name: file.name, error: err.message }));
   } finally {
     ui.fileInput.value = '';
   }
@@ -982,6 +1127,9 @@ ui.emptyClear.addEventListener('click', clearFilters);
 ui.reloadBtn.addEventListener('click', () => loadCapture(false));
 ui.sampleBtn.addEventListener('click', loadSample);
 ui.autoReload.addEventListener('change', updateAutoReload);
+if (ui.language) {
+  ui.language.addEventListener('change', () => setLanguage(ui.language.value));
+}
 
 ui.fileInput.addEventListener('change', () => loadFile(ui.fileInput.files[0]));
 
@@ -1011,4 +1159,5 @@ ui.results.addEventListener('click', (event) => {
 /* Start                                                              */
 /* ------------------------------------------------------------------ */
 
+initUiLanguage();
 loadInitial();

@@ -1,9 +1,11 @@
 {
   "site_title": "Champions of Regnum · Clan Chest Filters",
+  "default_lang": "en",
   "clans": [
     {
       "slug": "fallen-angels",
       "name": "Fallen Angels",
+      "lang": "en",
       "source": "data/clans/fallen-angels.json"
     }
   ]

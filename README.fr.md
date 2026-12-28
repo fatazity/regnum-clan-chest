@@ -30,7 +30,7 @@ Les pages présentent un instantané pris à cette date ; elles ne montrent pas 
 - Trier par nom, niveau d'objet, niveau requis, qualité, rareté ou quantité.
 - Déplier **Raw data** sur une carte d'objet pour voir toutes les données sous-jacentes.
 
-L'interface de filtrage est en anglais.
+L'interface peut être basculée entre l'anglais et l'espagnol ; les données des objets restent dans la langue du jeu au moment de la capture.
 
 Exemples de filtres (Fallen Angels, 246 objets) :
 
@@ -57,3 +57,4 @@ Les données publiées ne couvrent que les objets des coffres de clan. Aucun cha
 - Chaque clan dispose d'une page HTML entièrement autonome.
 - Les pages fonctionnent sans serveur, sans compte et sans installation, et peuvent être mises en favori ou partagées.
 - L'index des clans renvoie vers chaque page de clan disponible.
+- Si un clan est publié dans plusieurs langues de jeu, chaque version apparaît comme une carte distincte sur l'index des clans ; un badge sur la carte indique la langue des données.

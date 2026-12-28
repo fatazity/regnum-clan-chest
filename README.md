@@ -28,7 +28,7 @@ The pages show a snapshot captured at that time; they are not a live view of the
 - Sort by name, item level, required level, quality, rarity or count.
 - Expand **Raw data** on an item card to view its complete underlying data.
 
-The filter interface is in English.
+The interface labels can be switched between English and Español. The item data stays in the language in which it was captured.
 
 Example filters (Fallen Angels, 246 items):
 
@@ -55,3 +55,4 @@ The published data covers clan chest items only. No player, mail, owner or accou
 - Each clan has one self-contained HTML page.
 - Pages work without a server, login or installation and can be bookmarked or shared.
 - The clan index links to every available clan page.
+- If a clan is published in more than one game language, each version appears as a separate card on the clan index; the card badge shows the data language.
