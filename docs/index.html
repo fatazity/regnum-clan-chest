@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Champions of Regnum · Clan Chest Filters</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  line-height: 1.5;
+}
+.wrap { max-width: 900px; margin: 0 auto; padding: 56px 20px; }
+h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: 0.02em; }
+.sub { color: var(--muted); font-size: 14px; margin-bottom: 30px; }
+.clans {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+a.clan {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+a.clan:hover { border-color: var(--accent); transform: translateY(-1px); }
+.clan-name { color: var(--accent); font-size: 18px; font-weight: 600; }
+.clan-meta { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.clan-open { color: var(--text); font-size: 13px; margin-top: 14px; }
+.foot { color: var(--muted); font-size: 12px; margin-top: 42px; }
+.empty { color: var(--muted); border: 1px dashed var(--border); border-radius: 10px; padding: 28px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Champions of Regnum · Clan Chest Filters</h1>
+    <div class="sub">Static, searchable snapshots of in-game clan chest contents.</div>
+    <div class="clans"><a class="clan" href="./fallen-angels.html"><div class="clan-name">Fallen Angels</div><div class="clan-meta">246 items · Captured 2026-12-28 09:21 UTC</div><div class="clan-open">Open clan chest →</div></a></div>
+    <div class="foot">Pages are generated from clan chest captures; all data is embedded in each page.</div>
+  </div>
+</body>
+</html>

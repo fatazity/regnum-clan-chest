@@ -1,0 +1,10 @@
+{
+  "site_title": "Champions of Regnum · Clan Chest Filters",
+  "clans": [
+    {
+      "slug": "fallen-angels",
+      "name": "Fallen Angels",
+      "source": "data/clans/fallen-angels.json"
+    }
+  ]
+}

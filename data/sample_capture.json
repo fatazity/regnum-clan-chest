@@ -1,0 +1,560 @@
+{
+ "schema": "clan-chest-capture/1",
+ "meta": {
+  "captured_at": "2026-12-28T00:00:00Z",
+  "source": "sample (mock)",
+  "item_count": 10,
+  "max_capacity": 40,
+  "canadmin": true,
+  "language": "eng",
+  "sample": true
+ },
+ "items": [
+  {
+   "template_id": 5548,
+   "instance_id": 900001,
+   "name": "Golden viper bow",
+   "description": "Sample item. Only available until 30/4/22.",
+   "count": 1,
+   "quality": 18,
+   "quality_name": "Great",
+   "material": 53,
+   "material_name": "Fine hardened wood",
+   "category": 1,
+   "subcategory": 14,
+   "subcategory_name": "Short bows",
+   "kind": 1,
+   "real_level": 74,
+   "required_level": 60,
+   "required_classes": [
+    2
+   ],
+   "required_class_names": [
+    "Archer"
+   ],
+   "required_subclass": 0,
+   "required_subclass_name": "NA",
+   "equipable_flag": 1,
+   "stackable": false,
+   "speed": 4,
+   "weight": 8000,
+   "range": 20,
+   "durability_max": 208,
+   "durability_curr": 134,
+   "modifiers": [
+    {
+     "name": "Legendary",
+     "category": 31,
+     "type": 5,
+     "source": 4
+    },
+    {
+     "name": "Damage",
+     "category": 0,
+     "type": 0,
+     "source": 1,
+     "min": 79,
+     "max": 99
+    },
+    {
+     "name": "Critical chance",
+     "category": 8,
+     "type": 4,
+     "source": 1,
+     "min": 48,
+     "max": 48
+    },
+    {
+     "name": "Blunt damage",
+     "category": 1,
+     "type": 3,
+     "source": 1,
+     "min": 9,
+     "max": 9
+    },
+    {
+     "name": "Fire damage",
+     "category": 1,
+     "type": 4,
+     "source": 1,
+     "min": 12,
+     "max": 12
+    },
+    {
+     "name": "Attack speed",
+     "category": 9,
+     "type": 2,
+     "source": 1,
+     "min": 5,
+     "max": 5
+    },
+    {
+     "name": "Class attribute",
+     "category": 4,
+     "type": -1,
+     "source": 1,
+     "min": 3,
+     "max": 3
+    },
+    {
+     "name": "Fire damage bonus",
+     "category": 32,
+     "type": 4,
+     "source": 1,
+     "min": 15,
+     "max": 15
+    }
+   ],
+   "rarity_id": 5,
+   "rarity_name": "Legendary"
+  },
+  {
+   "template_id": 1431,
+   "instance_id": 900002,
+   "name": "Dragon wings long bow",
+   "description": "Sample item.",
+   "count": 1,
+   "quality": 18,
+   "quality_name": "Great",
+   "material": 53,
+   "material_name": "Fine hardened wood",
+   "category": 1,
+   "subcategory": 14,
+   "subcategory_name": "Short bows",
+   "kind": 1,
+   "real_level": 75,
+   "required_level": 60,
+   "required_classes": [
+    2
+   ],
+   "required_class_names": [
+    "Archer"
+   ],
+   "required_subclass": 0,
+   "required_subclass_name": "NA",
+   "equipable_flag": 1,
+   "stackable": false,
+   "speed": 4,
+   "weight": 9000,
+   "range": 30,
+   "durability_max": 220,
+   "durability_curr": 190,
+   "modifiers": [
+    {
+     "name": "Epic",
+     "category": 31,
+     "type": 4,
+     "source": 4
+    },
+    {
+     "name": "Damage",
+     "category": 0,
+     "type": 0,
+     "source": 1,
+     "min": 85,
+     "max": 110
+    },
+    {
+     "name": "Attack speed",
+     "category": 9,
+     "type": 2,
+     "source": 1,
+     "min": 8,
+     "max": 8
+    },
+    {
+     "name": "Fire damage",
+     "category": 1,
+     "type": 4,
+     "source": 1,
+     "min": 14,
+     "max": 14
+    }
+   ],
+   "rarity_id": 4,
+   "rarity_name": "Epic"
+  },
+  {
+   "template_id": 2255,
+   "instance_id": 900003,
+   "name": "Imperial silk cocoon",
+   "description": "Sample loot item.",
+   "count": 5,
+   "quality": 15,
+   "quality_name": "Common",
+   "material": 20,
+   "material_name": "Leather",
+   "category": 1,
+   "subcategory": 42,
+   "subcategory_name": "Loot",
+   "kind": 1,
+   "real_level": 1,
+   "required_level": 0,
+   "required_classes": [],
+   "required_class_names": [],
+   "required_subclass": -1,
+   "required_subclass_name": "NA",
+   "equipable_flag": 0,
+   "stackable": true,
+   "weight": 100,
+   "modifiers": [
+    {
+     "name": "Common",
+     "category": 31,
+     "type": 1,
+     "source": 4
+    }
+   ],
+   "rarity_id": 1,
+   "rarity_name": "Common"
+  },
+  {
+   "template_id": 1432,
+   "instance_id": 900004,
+   "name": "Cotton balls",
+   "description": "Sample loot item.",
+   "count": 12,
+   "quality": 15,
+   "quality_name": "Common",
+   "material": 20,
+   "material_name": "Leather",
+   "category": 1,
+   "subcategory": 42,
+   "subcategory_name": "Loot",
+   "kind": 1,
+   "real_level": 1,
+   "required_level": 0,
+   "required_classes": [],
+   "required_class_names": [],
+   "required_subclass": -1,
+   "required_subclass_name": "NA",
+   "equipable_flag": 0,
+   "stackable": true,
+   "weight": 100,
+   "modifiers": [
+    {
+     "name": "Common",
+     "category": 31,
+     "type": 1,
+     "source": 4
+    }
+   ],
+   "rarity_id": 1,
+   "rarity_name": "Common"
+  },
+  {
+   "template_id": 1433,
+   "instance_id": 900005,
+   "name": "Magnanite",
+   "description": "Sample raw material.",
+   "count": 3,
+   "quality": 15,
+   "quality_name": "Common",
+   "material": 48,
+   "material_name": "Magnanite",
+   "category": 1,
+   "subcategory": 87,
+   "subcategory_name": "Raw material",
+   "kind": 1,
+   "real_level": 1,
+   "required_level": 0,
+   "required_classes": [],
+   "required_class_names": [],
+   "required_subclass": -1,
+   "required_subclass_name": "NA",
+   "equipable_flag": 0,
+   "stackable": true,
+   "weight": 500,
+   "modifiers": [
+    {
+     "name": "Common",
+     "category": 31,
+     "type": 1,
+     "source": 4
+    }
+   ],
+   "rarity_id": 1,
+   "rarity_name": "Common"
+  },
+  {
+   "template_id": 1434,
+   "instance_id": 900006,
+   "name": "Steel",
+   "description": "Sample raw material.",
+   "count": 20,
+   "quality": 15,
+   "quality_name": "Common",
+   "material": 48,
+   "material_name": "Magnanite",
+   "category": 1,
+   "subcategory": 87,
+   "subcategory_name": "Raw material",
+   "kind": 1,
+   "real_level": 1,
+   "required_level": 0,
+   "required_classes": [],
+   "required_class_names": [],
+   "required_subclass": -1,
+   "required_subclass_name": "NA",
+   "equipable_flag": 0,
+   "stackable": true,
+   "weight": 200,
+   "modifiers": [
+    {
+     "name": "Common",
+     "category": 31,
+     "type": 1,
+     "source": 4
+    }
+   ],
+   "rarity_id": 1,
+   "rarity_name": "Common"
+  },
+  {
+   "template_id": 2001,
+   "instance_id": 900007,
+   "name": "Cuirass of the Eagle",
+   "description": "Sample armour.",
+   "count": 1,
+   "quality": 16,
+   "quality_name": "Superior",
+   "material": 48,
+   "material_name": "Magnanite",
+   "category": 2,
+   "subcategory": 9,
+   "subcategory_name": "Breastplates",
+   "kind": 1,
+   "real_level": 55,
+   "required_level": 50,
+   "required_classes": [
+    1
+   ],
+   "required_class_names": [
+    "Warrior"
+   ],
+   "required_subclass": 0,
+   "required_subclass_name": "NA",
+   "equipable_flag": 1,
+   "stackable": false,
+   "weight": 12000,
+   "durability_max": 300,
+   "durability_curr": 300,
+   "modifiers": [
+    {
+     "name": "Epic",
+     "category": 31,
+     "type": 4,
+     "source": 4
+    },
+    {
+     "name": "Protection",
+     "category": 0,
+     "type": 0,
+     "source": 1,
+     "min": 120,
+     "max": 120
+    },
+    {
+     "name": "Health",
+     "category": 4,
+     "type": 9,
+     "source": 1,
+     "min": 250,
+     "max": 250
+    },
+    {
+     "name": "Strength",
+     "category": 4,
+     "type": 19,
+     "source": 1,
+     "min": 8,
+     "max": 8
+    }
+   ],
+   "rarity_id": 4,
+   "rarity_name": "Epic"
+  },
+  {
+   "template_id": 2002,
+   "instance_id": 900008,
+   "name": "Ring of the Eagle",
+   "description": "Sample jewellery.",
+   "count": 1,
+   "quality": 22,
+   "quality_name": "Unique",
+   "material": 48,
+   "material_name": "Magnanite",
+   "category": 1,
+   "subcategory": 25,
+   "subcategory_name": "Rings",
+   "kind": 1,
+   "real_level": 45,
+   "required_level": 40,
+   "required_classes": [],
+   "required_class_names": [],
+   "required_subclass": -1,
+   "required_subclass_name": "NA",
+   "equipable_flag": 1,
+   "stackable": false,
+   "weight": 100,
+   "modifiers": [
+    {
+     "name": "Unique",
+     "category": 31,
+     "type": 6,
+     "source": 4
+    },
+    {
+     "name": "Critical chance",
+     "category": 8,
+     "type": 4,
+     "source": 1,
+     "min": 20,
+     "max": 20
+    },
+    {
+     "name": "Dexterity",
+     "category": 4,
+     "type": 20,
+     "source": 1,
+     "min": 5,
+     "max": 5
+    }
+   ],
+   "rarity_id": 6,
+   "rarity_name": "Unique"
+  },
+  {
+   "template_id": 2003,
+   "instance_id": 900009,
+   "name": "Staff of the Arcane",
+   "description": "Sample staff.",
+   "count": 1,
+   "quality": 21,
+   "quality_name": "Arcane",
+   "material": 53,
+   "material_name": "Fine hardened wood",
+   "category": 1,
+   "subcategory": 2,
+   "subcategory_name": "Staves",
+   "kind": 1,
+   "real_level": 60,
+   "required_level": 60,
+   "required_classes": [
+    3
+   ],
+   "required_class_names": [
+    "Mage"
+   ],
+   "required_subclass": 2007,
+   "required_subclass_name": "Conjurer",
+   "equipable_flag": 1,
+   "stackable": false,
+   "weight": 4000,
+   "range": 30,
+   "durability_max": 180,
+   "durability_curr": 180,
+   "modifiers": [
+    {
+     "name": "Magical",
+     "category": 31,
+     "type": 3,
+     "source": 4
+    },
+    {
+     "name": "Damage",
+     "category": 0,
+     "type": 0,
+     "source": 1,
+     "min": 70,
+     "max": 90
+    },
+    {
+     "name": "Spell focus",
+     "category": 8,
+     "type": 10,
+     "source": 1,
+     "min": 10,
+     "max": 10
+    },
+    {
+     "name": "Intelligence",
+     "category": 4,
+     "type": 18,
+     "source": 1,
+     "min": 8,
+     "max": 8
+    }
+   ],
+   "rarity_id": 3,
+   "rarity_name": "Magical",
+   "speed": 4
+  },
+  {
+   "template_id": 2004,
+   "instance_id": 900010,
+   "name": "Hunting Claws",
+   "description": "Sample weapon.",
+   "count": 1,
+   "quality": 17,
+   "quality_name": "Enhanced",
+   "material": 53,
+   "material_name": "Fine hardened wood",
+   "category": 1,
+   "subcategory": 34,
+   "subcategory_name": "Daggers",
+   "kind": 1,
+   "real_level": 50,
+   "required_level": 45,
+   "required_classes": [
+    2
+   ],
+   "required_class_names": [
+    "Archer"
+   ],
+   "required_subclass": 2004,
+   "required_subclass_name": "Hunter",
+   "equipable_flag": 1,
+   "stackable": false,
+   "weight": 1500,
+   "range": 0,
+   "durability_max": 160,
+   "durability_curr": 160,
+   "modifiers": [
+    {
+     "name": "Special",
+     "category": 31,
+     "type": 2,
+     "source": 4
+    },
+    {
+     "name": "Damage",
+     "category": 0,
+     "type": 0,
+     "source": 1,
+     "min": 40,
+     "max": 55
+    },
+    {
+     "name": "Attack speed",
+     "category": 9,
+     "type": 2,
+     "source": 1,
+     "min": 6,
+     "max": 6
+    },
+    {
+     "name": "Dexterity",
+     "category": 4,
+     "type": 20,
+     "source": 1,
+     "min": 6,
+     "max": 6
+    }
+   ],
+   "rarity_id": 2,
+   "rarity_name": "Special",
+   "speed": 3
+  }
+ ]
+}
