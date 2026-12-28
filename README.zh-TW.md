@@ -1,6 +1,6 @@
 [English](README.md) | **繁體中文** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
-> 本文件為翻譯版本；以 [English README](README.md) 為主版本。
+> 本 README 為翻譯版本；以 [English README](README.md) 為主版本。
 
 # Clan Chest Capture + Filter Web
 
