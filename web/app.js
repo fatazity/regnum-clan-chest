@@ -64,10 +64,10 @@ const RARITY_NAMES = {
 
 const RARITY_COLORS = {
   Common: '#c9d1d9',
-  Special: '#3fb950',
-  Magical: '#58a6ff',
+  Special: '#e3b341',
+  Magical: '#3fb950',
   Epic: '#bc8cff',
-  Legendary: '#ff8b3d',
+  Legendary: '#cf4b1b',
   Unique: '#f85149',
 };
 
