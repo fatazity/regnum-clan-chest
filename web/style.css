@@ -276,7 +276,7 @@ select {
   margin-bottom: 4px;
 }
 
-.filter-group input,
+.filter-group input:not([type="checkbox"]),
 .filter-group select {
   width: 100%;
   background: var(--bg);
@@ -286,7 +286,7 @@ select {
   padding: 6px 8px;
 }
 
-.filter-group input:focus,
+.filter-group input:not([type="checkbox"]):focus,
 .filter-group select:focus {
   outline: 2px solid rgba(88, 166, 255, 0.35);
   outline-offset: 1px;
@@ -580,7 +580,7 @@ legend {
 }
 
 /* ------------------------------------------------------------------ */
-/* Crafting BOM tool (web/bom.html, published as docs/crafting.html).   */
+/* Crafting BOM tool (web/crafting.html, published as docs/crafting.html). */
 /* ------------------------------------------------------------------ */
 
 .bom-layout {

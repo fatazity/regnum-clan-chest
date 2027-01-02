@@ -56,8 +56,8 @@ regnum-tools/
 │   ├── index_i18n.js                # clan index interface language switch
 │   ├── locales.js                   # interface strings (en, es)
 │   ├── style.css
-│   ├── bom.html                     # web BOM tool: dev template + source for docs/crafting.html
-│   └── bom.js
+│   ├── crafting.html                # web BOM tool: dev template + source for docs/crafting.html
+│   └── crafting.js
 ├── data/
 │   ├── clan_chest_capture.json      # latest clan chest capture
 │   ├── clans/
@@ -180,15 +180,15 @@ Run `tools/export_recipes.py` and check its "still have no needed_items captured
 
 ### Web BOM tool
 
-`web/bom.html` / `web/bom.js` is a browser front end for the same query `tools/bom.py` answers — filterable item picker, tree + flattened BOM, a quantity field that re-multiplies client-side. Unlike the clan pages it has **two modes from the same source files**:
+`web/crafting.html` / `web/crafting.js` is a browser front end for the same query `tools/bom.py` answers — filterable item picker, tree + flattened BOM, a quantity field that re-multiplies client-side. Unlike the clan pages it has **two modes from the same source files**:
 
-- **Dev**: `./serve_web.sh`, then open `http://127.0.0.1:8765/web/bom.html`. No build step: it `fetch()`s `../data/recipes.json` and `../data/item_catalog.json` at runtime (same relative-path convention as `app.js`'s `DEFAULT_CAPTURE_URL`), so editing either JSON file just needs a page reload.
+- **Dev**: `./serve_web.sh`, then open `http://127.0.0.1:8765/web/crafting.html`. No build step: it `fetch()`s `../data/recipes.json` and `../data/item_catalog.json` at runtime (same relative-path convention as `app.js`'s `DEFAULT_CAPTURE_URL`), so editing either JSON file just needs a page reload.
 - **Published**: `docs/crafting.html`, built by `tools/build_bom_site.py` (called automatically from `python3 tools/build_site.py`, so one command still rebuilds everything). It embeds `data/recipes.json` as-is plus a **trimmed** name map from `data/item_catalog.json` — only the ~350 template_ids the recipes actually reference (result items + every needed material), not the full ~3.9 MiB catalog, which keeps the page around 140 KiB. Linked from the clan index (`docs/index.html`) under a "Tools" card.
 
-Both modes share the exact same `web/bom.js`, switching on `window.BOM_STATIC` (set only by the build script) exactly like `app.js` switches on `window.CLAN_CHEST_STATIC` for clan pages — `applyData()` is the single code path both `fetch()` and the embedded-data branch feed into.
+Both modes share the exact same `web/crafting.js`, switching on `window.BOM_STATIC` (set only by the build script) exactly like `app.js` switches on `window.CLAN_CHEST_STATIC` for clan pages — `applyData()` is the single code path both `fetch()` and the embedded-data branch feed into.
 
 - The item picker only lists items with a captured recipe (matching `tools/bom.py`'s `recipes_by_template_id` index) and labels every option `"Name (#id)"` — 22 of the 273 real recipes share a display name with another template_id, so the id suffix is required, not cosmetic.
-- `expand()` / `flatten()` in `web/bom.js` are a straight port of the same-named functions in `tools/bom.py` (cycle detection, max depth, `raw_material` / `recipe_known_no_materials_captured` / `quantity_unknown` flags) — keep them in sync if the BOM logic changes in one place.
+- `expand()` / `flatten()` in `web/crafting.js` are a straight port of the same-named functions in `tools/bom.py` (cycle detection, max depth, `raw_material` / `recipe_known_no_materials_captured` / `quantity_unknown` flags) — keep them in sync if the BOM logic changes in one place.
 - `tools/build_bom_site.py` prints a warning and skips building the crafting page (without failing the rest of the site build) if `data/recipes.json` does not exist yet — a fresh checkout before any crafting capture can still build the clan pages.
 - Verified both modes against the live 273-recipe capture with headless Chrome: item search/filter, a normal 2-level chain (`Long bow` → `Bone stick` → `Bag of bones`, quantities scaling correctly with the qty field), a same-name-different-recipe case (`Combat Bow #4570` vs `#4582`, each expanding to its own distinct, correct material list), and the published `docs/crafting.html` reproducing identical results from embedded data with no network requests.
 

@@ -1,7 +1,7 @@
 'use strict';
 
 // Two modes, same markup and logic:
-//   - dev (web/bom.html opened via serve_web.sh): fetch()es these JSON files
+//   - dev (web/crafting.html opened via serve_web.sh): fetch()es these JSON files
 //     at runtime, same convention as app.js's DEFAULT_CAPTURE_URL.
 //   - published (docs/crafting.html, built by tools/build_bom_site.py): data
 //     is embedded as window.BOM_STATIC / BOM_RECIPES_DATA / BOM_CATALOG_NAMES,

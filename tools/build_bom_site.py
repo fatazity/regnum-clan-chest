@@ -6,8 +6,8 @@ data/item_catalog.json down to just the template_ids the recipes actually
 reference (every result item and every needed material) -- the full catalog
 is ~3.9 MiB, but a real capture (273 recipes) only ever needs ~350 names out
 of it, a few KiB. Both get embedded into a self-contained docs/crafting.html
-built from web/bom.html + web/bom.js + web/style.css, the same "no fetch, no
-server" philosophy tools/build_site.py uses for clan pages.
+built from web/crafting.html + web/crafting.js + web/style.css, the same
+"no fetch, no server" philosophy tools/build_site.py uses for clan pages.
 
 Usage:
     python3 tools/build_bom_site.py
@@ -30,7 +30,7 @@ DEFAULT_RECIPES = ROOT / "data" / "recipes.json"
 DEFAULT_CATALOG = ROOT / "data" / "item_catalog.json"
 
 STYLESHEET_TAG = '<link rel="stylesheet" href="style.css">'
-SCRIPT_TAG = '<script src="bom.js"></script>'
+SCRIPT_TAG = '<script src="crafting.js"></script>'
 
 
 def js_json(value: object) -> str:
@@ -77,16 +77,16 @@ def trimmed_catalog_names(catalog_items: dict, ids: set[int]) -> dict[str, str]:
 
 
 def build_page(recipes_doc: dict, catalog_names: dict[str, str]) -> str:
-    template = (WEB_DIR / "bom.html").read_text(encoding="utf-8")
+    template = (WEB_DIR / "crafting.html").read_text(encoding="utf-8")
     css = (WEB_DIR / "style.css").read_text(encoding="utf-8")
-    js = (WEB_DIR / "bom.js").read_text(encoding="utf-8")
+    js = (WEB_DIR / "crafting.js").read_text(encoding="utf-8")
 
     if STYLESHEET_TAG not in template:
-        raise ValueError(f"missing stylesheet tag in {WEB_DIR / 'bom.html'}")
+        raise ValueError(f"missing stylesheet tag in {WEB_DIR / 'crafting.html'}")
     if SCRIPT_TAG not in template:
-        raise ValueError(f"missing bom script tag in {WEB_DIR / 'bom.html'}")
+        raise ValueError(f"missing bom script tag in {WEB_DIR / 'crafting.html'}")
     if "</script" in js.lower():
-        raise ValueError("web/bom.js contains </script and cannot be inlined safely")
+        raise ValueError("web/crafting.js contains </script and cannot be inlined safely")
 
     page = template
     data_script = (

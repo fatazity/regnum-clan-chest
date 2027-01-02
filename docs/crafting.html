@@ -283,7 +283,7 @@ select {
   margin-bottom: 4px;
 }
 
-.filter-group input,
+.filter-group input:not([type="checkbox"]),
 .filter-group select {
   width: 100%;
   background: var(--bg);
@@ -293,7 +293,7 @@ select {
   padding: 6px 8px;
 }
 
-.filter-group input:focus,
+.filter-group input:not([type="checkbox"]):focus,
 .filter-group select:focus {
   outline: 2px solid rgba(88, 166, 255, 0.35);
   outline-offset: 1px;
@@ -587,7 +587,7 @@ legend {
 }
 
 /* ------------------------------------------------------------------ */
-/* Crafting BOM tool (web/bom.html, published as docs/crafting.html).   */
+/* Crafting BOM tool (web/crafting.html, published as docs/crafting.html). */
 /* ------------------------------------------------------------------ */
 
 .bom-layout {
@@ -805,7 +805,7 @@ window.BOM_CATALOG_NAMES = {"6239":"Supremus Long Bow","4359":"Tenax's Staff","6
 'use strict';
 
 // Two modes, same markup and logic:
-//   - dev (web/bom.html opened via serve_web.sh): fetch()es these JSON files
+//   - dev (web/crafting.html opened via serve_web.sh): fetch()es these JSON files
 //     at runtime, same convention as app.js's DEFAULT_CAPTURE_URL.
 //   - published (docs/crafting.html, built by tools/build_bom_site.py): data
 //     is embedded as window.BOM_STATIC / BOM_RECIPES_DATA / BOM_CATALOG_NAMES,
