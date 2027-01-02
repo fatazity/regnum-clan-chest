@@ -1,0 +1,55 @@
+{
+ "schema": "crafting-capture/1",
+ "meta": {
+  "source": "sample (mock)",
+  "snapshot_count": 1,
+  "last_captured_at": "2027-01-02T00:00:00Z",
+  "sample": true
+ },
+ "snapshots": [
+  {
+   "captured_at": "2027-01-02T00:00:00Z",
+   "recipes": [
+    [
+     {
+      "recipe_id": 80102,
+      "ctype": 1,
+      "clevel": 20,
+      "cexp": 30,
+      "ctime": 60,
+      "gold_cost": 80,
+      "wmc_cost": 0,
+      "success_chance": 95,
+      "icon": 80751,
+      "result_item": 80010,
+      "needed_items": [80012],
+      "needed_qty": [3],
+      "add_ons": {},
+      "add_on_quantities": {},
+      "total_add_ons": 0
+     }
+    ],
+    [
+     {
+      "recipe_id": 80101,
+      "ctype": 2,
+      "clevel": 40,
+      "cexp": 120,
+      "ctime": 300,
+      "gold_cost": 500,
+      "wmc_cost": 0,
+      "success_chance": 85,
+      "icon": 80978,
+      "result_item": 80001,
+      "needed_items": [80010, 80011],
+      "needed_qty": [2, 1],
+      "add_ons": {},
+      "add_on_quantities": {},
+      "total_add_ons": 0
+     }
+    ]
+   ],
+   "craftable_items": null
+  }
+ ]
+}

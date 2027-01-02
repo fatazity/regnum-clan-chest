@@ -12,8 +12,8 @@
 
 ## Seiten öffnen
 
-- **Clan-Index:** https://fatazity.github.io/regnum-clan-chest/
-- **Fallen Angels:** https://fatazity.github.io/regnum-clan-chest/fallen-angels.html
+- **Clan-Index:** https://fatazity.github.io/regnum-tools/
+- **Fallen Angels:** https://fatazity.github.io/regnum-tools/fallen-angels.html
 
 Aktueller Stand: **Fallen Angels**, **246 Gegenstände**, erfasst am **2026-12-28 um 09:21 UTC**.
 

@@ -10,8 +10,9 @@ Public, read-only filter pages for **Champions of Regnum** clan chests. Pick a c
 
 ## Open the pages
 
-- **Clan index:** https://fatazity.github.io/regnum-clan-chest/
-- **Fallen Angels:** https://fatazity.github.io/regnum-clan-chest/fallen-angels.html
+- **Clan index:** https://fatazity.github.io/regnum-tools/
+- **Fallen Angels:** https://fatazity.github.io/regnum-tools/fallen-angels.html
+- **Crafting BOM calculator:** https://fatazity.github.io/regnum-tools/crafting.html — pick a craftable item and see the full recursive list of materials needed, with a quantity field to scale the amounts.
 
 Current snapshot: **Fallen Angels**, **246 items**, captured **2026-12-28 09:21 UTC**.
 

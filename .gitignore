@@ -4,3 +4,4 @@ __pycache__/
 data/clan_chest_hook_installed.txt
 data/clan_chest_hook_lua.log
 data/clan_chest_hook_native.log
+data/crafting_hook_lua.log

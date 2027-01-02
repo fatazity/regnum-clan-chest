@@ -23,6 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "web"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_bom_site  # noqa: E402
+
 STYLESHEET_TAG = '<link rel="stylesheet" href="style.css">'
 SCRIPT_TAG = '<script src="app.js"></script>'
 LOCALES_SCRIPT_TAG = '<script src="locales.js"></script>'
@@ -325,6 +328,20 @@ a.clan:hover { border-color: var(--accent); transform: translateY(-1px); }
 .clan-open { color: var(--text); font-size: 13px; margin-top: 14px; }
 .foot { color: var(--muted); font-size: 12px; margin-top: 42px; }
 .empty { color: var(--muted); border: 1px dashed var(--border); border-radius: 10px; padding: 28px; }
+.tools { margin-top: 26px; }
+a.tool-link {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+a.tool-link:hover { border-color: var(--accent); transform: translateY(-1px); }
+.tool-name { display: block; color: var(--accent); font-size: 15px; font-weight: 600; }
+.tool-sub { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
 """.strip()
 
 
@@ -335,6 +352,7 @@ def build_index(
     default_lang: str,
     locales_js: str,
     index_js: str,
+    crafting_built: bool = False,
 ) -> str:
     cards = []
     for clan in clans:
@@ -373,6 +391,17 @@ def build_index(
             f"{html.escape(tr(locales, default_lang, 'index_empty'))}</div>"
         )
 
+    tools_section = ""
+    if crafting_built:
+        tools_section = (
+            '<div class="tools">'
+            '<a class="tool-link" href="./crafting.html">'
+            '<span class="tool-name">Crafting BOM calculator</span>'
+            '<span class="tool-sub">Recursive bill of materials for craftable items</span>'
+            "</a>"
+            "</div>"
+        )
+
     language_label = html.escape(tr(locales, default_lang, "ui_language"))
     language_title = html.escape(tr(locales, default_lang, "ui_language_title"))
     subtitle = html.escape(tr(locales, default_lang, "index_subtitle"))
@@ -400,6 +429,7 @@ def build_index(
     </div>
     <div class="sub" data-i18n="index_subtitle">{subtitle}</div>
     {body}
+    {tools_section}
     <div class="foot" data-i18n="index_footer">{footer}</div>
   </div>
   <script>
@@ -515,9 +545,15 @@ def main() -> int:
         print(f"wrote {output_path} ({output_path.stat().st_size / 1024:.0f} KiB, "
               f"{len(data['items'])} items, {lang})")
 
+    try:
+        crafting_built = build_bom_site.build(out_dir)
+    except Exception as exc:  # noqa: BLE001 - never let the crafting page break the clan build
+        print(f"warning: crafting page build failed: {exc}", file=sys.stderr)
+        crafting_built = False
+
     index_path = out_dir / "index.html"
     index_path.write_text(
-        build_index(site_title, built, locales, default_lang, locales_js, index_js),
+        build_index(site_title, built, locales, default_lang, locales_js, index_js, crafting_built),
         encoding="utf-8",
     )
     print(f"wrote {index_path}")

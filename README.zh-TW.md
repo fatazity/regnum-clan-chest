@@ -12,8 +12,8 @@
 
 ## 開啟頁面
 
-- **氏族首頁：** https://fatazity.github.io/regnum-clan-chest/
-- **Fallen Angels：** https://fatazity.github.io/regnum-clan-chest/fallen-angels.html
+- **氏族首頁：** https://fatazity.github.io/regnum-tools/
+- **Fallen Angels：** https://fatazity.github.io/regnum-tools/fallen-angels.html
 
 目前的快照：**Fallen Angels**，共 **246 件物品**，擷取時間為 **2026-12-28 09:21 UTC**。
 

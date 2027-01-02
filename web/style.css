@@ -578,3 +578,148 @@ legend {
     grid-template-columns: 1fr;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Crafting BOM tool (web/bom.html, published as docs/crafting.html).   */
+/* ------------------------------------------------------------------ */
+
+.bom-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+  align-items: start;
+}
+
+.bom-picker {
+  position: sticky;
+  top: 86px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.bom-options {
+  width: 100%;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px;
+  margin-top: 4px;
+}
+
+.bom-options option {
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+/* .check (from the topbar) assumes a wide row and does not wrap; the BOM
+   picker sidebar is narrow, so let its label text wrap normally here. */
+.bom-picker .check {
+  white-space: normal;
+  align-items: flex-start;
+  margin: 8px 0;
+}
+
+.bom-qty-group {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.bom-qty-group input {
+  width: 100%;
+}
+
+.bom-results {
+  min-width: 0;
+}
+
+.bom-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.bom-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.bom-section h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.bom-tree-row {
+  padding: 3px 0;
+  white-space: nowrap;
+}
+
+.bom-tree-children {
+  margin-left: 20px;
+  border-left: 1px dashed var(--border);
+  padding-left: 14px;
+}
+
+.bom-qty {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.bom-name {
+  color: var(--text);
+}
+
+.bom-id {
+  color: var(--muted);
+}
+
+.bom-flag {
+  color: var(--warning);
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.bom-flat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.bom-flat-table th,
+.bom-flat-table td {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bom-flat-table th {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.bom-flat-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .bom-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bom-picker {
+    position: static;
+  }
+}

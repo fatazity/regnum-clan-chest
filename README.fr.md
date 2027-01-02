@@ -12,8 +12,8 @@ Pages de filtrage publiques et en lecture seule pour les coffres de clan de **Ch
 
 ## Ouvrir les pages
 
-- **Index des clans :** https://fatazity.github.io/regnum-clan-chest/
-- **Fallen Angels :** https://fatazity.github.io/regnum-clan-chest/fallen-angels.html
+- **Index des clans :** https://fatazity.github.io/regnum-tools/
+- **Fallen Angels :** https://fatazity.github.io/regnum-tools/fallen-angels.html
 
 Instantané actuel : **Fallen Angels**, **246 objets**, capturé le **2026-12-28 à 09:21 UTC**.
 

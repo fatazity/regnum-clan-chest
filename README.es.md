@@ -12,8 +12,8 @@ Páginas públicas de solo lectura para filtrar los cofres de clan de **Champion
 
 ## Abrir las páginas
 
-- **Índice de clanes:** https://fatazity.github.io/regnum-clan-chest/
-- **Fallen Angels:** https://fatazity.github.io/regnum-clan-chest/fallen-angels.html
+- **Índice de clanes:** https://fatazity.github.io/regnum-tools/
+- **Fallen Angels:** https://fatazity.github.io/regnum-tools/fallen-angels.html
 
 Instantánea actual: **Fallen Angels**, **246 objetos**, capturada el **2026-12-28 a las 09:21 UTC**.
 
